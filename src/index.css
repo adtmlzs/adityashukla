@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-void text-chalk font-body antialiased;
+  /* Subtle dot grid — clean, modern replacement for the blueprint grid */
+  background-image: radial-gradient(rgba(87, 184, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+::selection {
+  background: #57b8ff;
+  color: #070b12;
+}
+
+:focus-visible {
+  outline: 1px solid #57b8ff;
+  outline-offset: 3px;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070b12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b2a3f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a4160;
+}
+
+/* ---- Blinking block cursor ---- */
+.cursor-block {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #57b8ff;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---- Live-status pulsing dot ---- */
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---- Orbital ring rotations (HeroVisual) ---- */
+.orbit-spin {
+  animation: orbit-rotate 25s linear infinite;
+}
+.orbit-spin-reverse {
+  animation: orbit-rotate 20s linear infinite reverse;
+}
+.orbit-spin-slow {
+  animation: orbit-rotate 35s linear infinite;
+}
+
+@keyframes orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Gradient text utility ---- */
+.gradient-text {
+  background: linear-gradient(135deg, #57b8ff 0%, #ffab2e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Animated gradient line (card top edges, dividers) ---- */
+.gradient-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #57b8ff,
+    #ffab2e,
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ---- Card hover glow ---- */
+.card-glow {
+  transition: box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 0 40px rgba(87, 184, 255, 0.05),
+    0 0 80px rgba(87, 184, 255, 0.025);
+}
+
+/* ---- Reduced-motion overrides ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orbit-spin,
+  .orbit-spin-reverse,
+  .orbit-spin-slow,
+  .cursor-block,
+  .pulse-dot {
+    animation: none;
+  }
+  .gradient-line {
+    animation: none;
+    background-position: center;
+  }
+}
